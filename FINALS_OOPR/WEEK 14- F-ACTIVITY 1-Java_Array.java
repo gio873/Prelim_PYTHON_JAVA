@@ -4,6 +4,7 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
+        // tuloy-tuloy na magpapakita ang menu hanggang piliin ng user ang 0 para mag-exit
         while (true) {
             System.out.println("ACTIVITY 1: JAVA ARRAYS MENU");
             System.out.println("Program 1: Exam Score Statistics");
@@ -41,6 +42,7 @@ public class Main {
     }
 
     public static int readInt(Scanner scanner, String prompt, int min, int max) {
+        // uulitin ang paghingi ng input hanggang valid integer na pasok sa min at max ang maibigay
         while (true) {
             System.out.print(prompt);
             if (scanner.hasNextInt()) {
@@ -59,6 +61,7 @@ public class Main {
         int n = readInt(scanner, "Enter number of students (1-50): ", 1, 50);
 
         int[] scores = new int[n];
+        // kinukuha ang score ng bawat estudyante at nilalagay sa scores array
         for (int i = 0; i < n; i++) {
             scores[i] = readInt(scanner, "Enter score for student " + (i + 1) + " (0-100): ", 0, 100);
         }
@@ -69,6 +72,7 @@ public class Main {
         int passCount = 0;
         int failCount = 0;
 
+        // kinukwenta ang kabuuang score, pinakamataas, pinakamababa, at bilang ng pumasa at bumagsak
         for (int i = 0; i < n; i++) {
             sum += scores[i];
             if (scores[i] > highest) highest = scores[i];
@@ -87,6 +91,7 @@ public class Main {
 
         System.out.print("Student numbers with highest score: ");
         boolean first = true;
+        // hinahanap at piniprint ang mga student number na may kapareho ng highest score
         for (int i = 0; i < n; i++) {
             if (scores[i] == highest) {
                 if (!first) System.out.print(", ");
@@ -103,6 +108,7 @@ public class Main {
         int[] target = {20, 30, 20, 10};
         int[] stock = new int[4];
 
+        // kinukuha ang kasalukuyang stock para sa bawat item
         for (int i = 0; i < 4; i++) {
             stock[i] = readInt(scanner, "Enter stock for " + names[i] + " (0-10000): ", 0, 10000);
         }
@@ -111,6 +117,7 @@ public class Main {
         int totalSuggested = 0;
 
         System.out.println("\n--- Reorder Report ---");
+        // sinusuri ang bawat item kung kailangan nang i-reorder at kinukwenta ang suggested order
         for (int i = 0; i < 4; i++) {
             totalStock += stock[i];
             if (stock[i] <= reorder[i]) {
@@ -129,7 +136,9 @@ public class Main {
     public static void program3(Scanner scanner) {
         int[][] sales = new int[3][5];
 
+        // nilalagyan ng sales data ang bawat branch sa bawat araw
         for (int b = 0; b < 3; b++) {
+            // kinukuha ang sales ng isang branch sa limang magkakasunod na araw
             for (int d = 0; d < 5; d++) {
                 sales[b][d] = readInt(scanner,
                         "Enter sales for Branch " + (b + 1) + ", Day " + (d + 1) + " (0-1000000): ",
@@ -141,7 +150,9 @@ public class Main {
         int[] dayTotals = new int[5];
         int grandTotal = 0;
 
+        // iniipon ang kabuuang benta bawat branch, bawat araw, at ang grand total
         for (int b = 0; b < 3; b++) {
+            // dinadagdag ang benta sa araw na ito sa branch total, day total, at grand total
             for (int d = 0; d < 5; d++) {
                 branchTotals[b] += sales[b][d];
                 dayTotals[d] += sales[b][d];
@@ -151,12 +162,14 @@ public class Main {
 
         int highestBranch = branchTotals[0];
         System.out.println("\n--- Branch Totals ---");
+        // pinapakita ang total sales ng bawat branch at hinahanap ang pinakamataas na total
         for (int b = 0; b < 3; b++) {
             System.out.println("Branch " + (b + 1) + ": PHP " + branchTotals[b]);
             if (branchTotals[b] > highestBranch) highestBranch = branchTotals[b];
         }
 
         System.out.println("\n--- Day Totals ---");
+        // pinapakita ang kabuuang benta sa bawat araw
         for (int d = 0; d < 5; d++) {
             System.out.println("Day " + (d + 1) + ": PHP " + dayTotals[d]);
         }
@@ -164,6 +177,7 @@ public class Main {
         System.out.println("\nGrand Total: PHP " + grandTotal);
         System.out.print("Highest Branch Total (PHP " + highestBranch + "): ");
         boolean first = true;
+        // piniprint ang mga branch na may pinakamataas na branch total
         for (int b = 0; b < 3; b++) {
             if (branchTotals[b] == highestBranch) {
                 if (!first) System.out.print(", ");
@@ -178,6 +192,7 @@ public class Main {
         int[][] seats = new int[4][5];
         displaySeatsP4(seats);
 
+        // tuloy-tuloy na nagpoproseso ng book, cancel, o display hanggang piliin ang 4 (exit)
         while (true) {
             System.out.println("\n1. Book  2. Cancel  3. Display  4. Exit");
             int op = readInt(scanner, "Choose operation (1-4): ", 1, 4);
@@ -212,7 +227,9 @@ public class Main {
     private static void displaySeatsP4(int[][] seats) {
         int available = 0;
         System.out.println("\nSeat Matrix (0 = Available, 1 = Booked):");
+        // nililibot ang bawat row ng upuan para i-display at bilangin ang available seats
         for (int r = 0; r < 4; r++) {
+            // nililibot ang bawat column sa kasalukuyang row
             for (int c = 0; c < 5; c++) {
                 System.out.print(seats[r][c] + " ");
                 if (seats[r][c] == 0) available++;
@@ -225,7 +242,9 @@ public class Main {
     public static void program5(Scanner scanner) {
         int[][] temperatures = new int[3][4];
 
+        // kinukuha ang temperature readings ng bawat sensor
         for (int s = 0; s < 3; s++) {
+            // kinukuha ang temperature ng isang sensor sa apat na period
             for (int p = 0; p < 4; p++) {
                 temperatures[s][p] = readInt(scanner,
                         "Enter temp for Sensor " + (s + 1) + ", Period " + (p + 1) + " (-20 to 60): ",
@@ -234,8 +253,10 @@ public class Main {
         }
 
         System.out.println("\n--- Sensor Averages ---");
+        // kinukwenta at pinapakita ang average temperature ng bawat sensor
         for (int s = 0; s < 3; s++) {
             int sum = 0;
+            // dinadagdag lahat ng period temperature ng kasalukuyang sensor
             for (int p = 0; p < 4; p++) sum += temperatures[s][p];
             System.out.printf("Sensor %d Average: %.2f C\n", (s + 1), (double) sum / 4);
         }
@@ -243,7 +264,9 @@ public class Main {
         int maxTemp = temperatures[0][0];
         System.out.println("\n--- Alerts (> 35 C) ---");
         boolean hasAlert = false;
+        // chine-check kung may temperature na lampas sa 35 c at hinahanap ang pinakamataas na temp
         for (int s = 0; s < 3; s++) {
+            // sinusuri ang bawat period ng kasalukuyang sensor
             for (int p = 0; p < 4; p++) {
                 if (temperatures[s][p] > 35) {
                     System.out.println("Alert: " + temperatures[s][p] + " C at Sensor " + (s + 1) + ", Period " + (p + 1));
@@ -254,7 +277,9 @@ public class Main {
 }
     if (!hasAlert) System.out.println("None");
         System.out.println("\nMaximum Temperature: " + maxTemp + " C at:");
+            // nililibot ang bawat sensor para hanapin kung saan naitala ang maximum temperature
             for (int s = 0; s < 3; s++) {
+                // nililibot ang bawat period ng sensor para i-check kung kapareho ng maxTemp
                 for (int p = 0; p < 4; p++) {
     if (temperatures[s][p] == maxTemp) {
         System.out.println("- Sensor " + (s + 1) + ", Period " + (p + 1));
@@ -267,8 +292,10 @@ public class Main {
             int[] prices = {350, 200, 20, 15};
             int[] stock = {10, 10, 20, 20};
             int[] cart = new int[4];
+    // tuloy-tuloy na nagpoproseso ng actions sa shop hanggang mag-bayad o mag-cancel
     while (true) {
         System.out.println("\n--- Shop Menu ---");
+            // pinapakita ang listahan ng mga produkto, presyo, at natitirang available stock
             for (int i = 0; i < 4; i++) {
         System.out.println((i + 1) + ". " + names[i] + " - PHP " + prices[i]
         + " (Available: " + (stock[i] - cart[i]) + ")");
@@ -297,6 +324,7 @@ public class Main {
     } else if (action == 3) {
         int subtotal = 0;
     System.out.println("\n--- Cart ---");
+// pinapakita ang laman ng cart at kinukwenta ang subtotal
 for (int i = 0; i < 4; i++) {
     if (cart[i] > 0) {
         int lineTotal = cart[i] * prices[i];
@@ -307,6 +335,7 @@ for (int i = 0; i < 4; i++) {
     System.out.println("Subtotal: PHP " + subtotal);
     } else if (action == 4) {
         int subtotal = 0;
+        // kinukwenta ang kabuuang subtotal ng mga item sa cart bago magbayad
         for (int i = 0; i < 4; i++) subtotal += cart[i] * prices[i];
     if (subtotal == 0) {
         System.out.println("invalid: Cart is empty.");
@@ -324,10 +353,12 @@ long finalCentavos = subtotalCentavos - discountCentavos;
         System.out.println("invalid: Insufficient payment. Cart and stock unchanged.");
     continue;
 }
+    // binabawasan ang stock ng bawat produkto base sa nabili sa cart
     for (int i = 0; i < 4; i++) {
         stock[i] -= cart[i];
 }
         System.out.println("\n=== RECEIPT ===");
+    // piniprint sa resibo ang bawat item na may laman sa cart
     for (int i = 0; i < 4; i++) {
         if (cart[i] > 0) {
         System.out.println(names[i] + " x" + cart[i] + " = PHP " + (cart[i] * prices[i]));
@@ -357,6 +388,7 @@ long finalCentavos = subtotalCentavos - discountCentavos;
     int historyCount = 0;
     displayStockP7(stock);
         
+    // tuloy-tuloy na tumatanggap ng transfer, display, o history operations hanggang mag-exit
     while (true) {
         System.out.println("\n1. Transfer  2. Display Stock  3. Show History  4. Exit");
     int op = readInt(scanner, "Choose operation (1-4): ", 1, 4);
@@ -403,6 +435,7 @@ long finalCentavos = subtotalCentavos - discountCentavos;
     if (historyCount == 0) {
         System.out.println("No transfers recorded.");
 } else {
+    // pinapakita lahat ng naitalang transfers mula simula
     for (int i = 0; i < historyCount; i++) {
         System.out.println((i + 1) + ". Warehouse " + history[i][0] + " -> Warehouse " + history[i][1]
         + " | Product " + history[i][2] + " | Qty: " + history[i][3]);
@@ -414,8 +447,10 @@ long finalCentavos = subtotalCentavos - discountCentavos;
     private static void displayStockP7(int[][] stock) {
     int[] prodTotals = new int[4];
         System.out.println("\n--- Warehouse Stock ---");
+    // pinapakita ang stock ng bawat warehouse at iniipon ang total bawat produkto
     for (int w = 0; w < 3; w++) {
         System.out.print("Warehouse " + (w + 1) + ": ");
+    // piniprint ang stock ng bawat produkto sa kasalukuyang warehouse
     for (int p = 0; p < 4; p++) {
         System.out.print(stock[w][p] + " ");
         prodTotals[p] += stock[w][p];
@@ -423,6 +458,7 @@ long finalCentavos = subtotalCentavos - discountCentavos;
         System.out.println();
 }
         System.out.print("Product Totals: ");
+    // piniprint ang kabuuang stock ng bawat produkto sa lahat ng warehouse
     for (int p = 0; p < 4; p++) {
         System.out.print("P" + (p + 1) + "=" + prodTotals[p] + " ");
     }
@@ -434,15 +470,19 @@ long finalCentavos = subtotalCentavos - discountCentavos;
         int[] sums = new int[n];
         double[] average = new double[n];
         int[] order = new int[n];
+    // kinukuha ang grades ng bawat estudyante sa apat na subject at kinukwenta ang average
     for (int i = 0; i < n; i++) {
         order[i] = i;
+    // kinukuha ang score ng estudyante sa bawat subject at dinadagdag sa sum
     for (int s = 0; s < 4; s++) {
         marks[i][s] = readInt(scanner, "Student " + (i + 1) + ", Subject " + (s + 1) + " score (0-100): ", 0, 100);
         sums[i] += marks[i][s];
     }
         average[i] = (double) sums[i] / 4;
 }
+    // inaayos nang pababa (descending) ang ranking base sa kabuuang score gamit ang bubble sort
     for (int i = 0; i < n - 1; i++) {
+    // kinukumpara ang magkatabing estudyante para ipagpalit kung mas mababa ang nasa unahan
     for (int j = 0; j < n - 1 - i; j++) {
     if (sums[order[j]] < sums[order[j + 1]]) {
         int temp = order[j];
@@ -453,12 +493,14 @@ long finalCentavos = subtotalCentavos - discountCentavos;
 }
     System.out.println("\n--- Student Rankings ---");
         int rank = 1;
+    // pinapakita ang rank, average, at qualification status ng bawat estudyante
     for (int i = 0; i < n; i++) {
     if (i > 0 && sums[order[i]] < sums[order[i - 1]]) {
         rank = i + 1;
     }
         int idx = order[i];
         boolean qualified = average[idx] >= 75.0;
+    // chine-check kung may subject na mas mababa sa 60 para ma-disqualify
     for (int s = 0; s < 4; s++) {
     if (marks[idx][s] < 60) qualified = false;
 }
@@ -468,8 +510,10 @@ long finalCentavos = subtotalCentavos - discountCentavos;
     double[] subjAvg = new double[4];
     double lowestSubjAvg = 101.0;
         System.out.println("\n--- Subject Averages ---");
+    // kinukwenta ang average ng bawat subject sa lahat ng estudyante
     for (int s = 0; s < 4; s++) {
         int subSum = 0;
+    // dinadagdag ang score ng bawat estudyante sa kasalukuyang subject
     for (int i = 0; i < n; i++) subSum += marks[i][s];
         subjAvg[s] = (double) subSum / n;
         System.out.printf("Subject %d: %.2f\n", (s + 1), subjAvg[s]);
@@ -477,6 +521,7 @@ long finalCentavos = subtotalCentavos - discountCentavos;
 }
         System.out.print("Lowest average subject(s): ");
         boolean first = true;
+    // hinahanap at piniprint ang subject o mga subject na may pinakamababang average
     for (int s = 0; s < 4; s++) {
     if (Math.abs(subjAvg[s] - lowestSubjAvg) < 1e-9) {
     if (!first) System.out.print(", ");
@@ -489,6 +534,7 @@ long finalCentavos = subtotalCentavos - discountCentavos;
 public static void program9(Scanner scanner) {
         int[][] seats = new int[5][8];
         int nextId = 1;
+    // tuloy-tuloy na nagpoproseso ng group booking, cancellation, o display hanggang mag-exit
     while (true) {
         System.out.println("\n1. Book Group  2. Cancel by ID  3. Display  4. Exit");
         int op = readInt(scanner, "Choose operation (1-4): ", 1, 4);
@@ -497,8 +543,10 @@ public static void program9(Scanner scanner) {
         int groupSize = readInt(scanner, "Enter group size (1-8): ", 1, 8);
         int foundRow = -1;
         int foundStartCol = -1;
+    // hinahanap ang unang row na may sapat na magkakadikit na bakanteng upuan
     for (int r = 0; r < 5 && foundRow == -1; r++) {
         int consecutive = 0;
+    // binibilang ang magkakasunod na bakanteng upuan (0) sa kasalukuyang row
     for (int c = 0; c < 8; c++) {
     if (seats[r][c] == 0) {
         consecutive++;
@@ -515,6 +563,7 @@ public static void program9(Scanner scanner) {
     if (foundRow == -1) {
         System.out.println("No contiguous block available for group of " + groupSize + ".");
 } else {
+    // nilalagyan ng booking id ang mga napiling magkakadikit na upuan
     for (int c = foundStartCol; c < foundStartCol + groupSize; c++) {
         seats[foundRow][c] = nextId;
     }
@@ -525,7 +574,9 @@ public static void program9(Scanner scanner) {
 } else if (op == 2) {
         int cancelId = readInt(scanner, "Enter booking ID to cancel: ", 1, 100000);
         int freed = 0;
+    // nililibot ang bawat row para hanapin at i-cancel ang mga upuan ng ibinigay na id
     for (int r = 0; r < 5; r++) {
+    // nililibot ang bawat column sa row para i-check kung tugma sa cancelId
     for (int c = 0; c < 8; c++) {
     if (seats[r][c] == cancelId) {
         seats[r][c] = 0;
@@ -547,7 +598,9 @@ public static void program9(Scanner scanner) {
     private static void displaySeatsP9(int[][] seats) {
         int available = 0;
             System.out.println("\nTheater Seats (0 = Available, >0 = Booking ID):");
+    // nililibot ang bawat row ng sinehan para i-display ang seating chart
     for (int r = 0; r < 5; r++) {
+    // piniprint ang status ng bawat upuan sa row at binibilang ang bakante
     for (int c = 0; c < 8; c++) {
             System.out.print(seats[r][c] + "\t");
     if (seats[r][c] == 0) available++;
@@ -565,8 +618,10 @@ public static void program10(Scanner scanner) {
         int[] stock = {10, 15, 20};
         int[] reorder = {5, 5, 5};
         int[] price = {100, 50, 25};
+    // nililibot ang pitong araw para i-record ang delivery, demand, benta, at closing stock
     for (int d = 0; d < 7; d++) {
         System.out.println("\n--- Day " + (d + 1) + " ---");
+    // pinoproseso ang bawat produkto sa kasalukuyang araw
     for (int p = 0; p < 3; p++) {
         received[p][d] = readInt(scanner, "Product " + (p + 1) + " delivery (0-1000): ", 0, 1000);
         demand[p][d] = readInt(scanner, "Product " + (p + 1) + " demand (0-1000): ", 0, 1000);
@@ -578,10 +633,12 @@ public static void program10(Scanner scanner) {
     }
 }
         System.out.println("\n=== Product Summary ===");
+    // kinukwenta ang kabuuang delivery, benta, lost sales, revenue, at stock verification bawat produkto
     for (int p = 0; p < 3; p++) {
         int totalDel = 0;
         int totalSold = 0;
         int totalLost = 0;
+    // iniipon ang pitong-araw na total ng delivery, sold, at lost demand ng produkto
     for (int d = 0; d < 7; d++) {
         totalDel += received[p][d];
         totalSold += sold[p][d];
@@ -597,7 +654,9 @@ public static void program10(Scanner scanner) {
         int[] dayRevenue = new int[7];
         int highestDayRev = 0;
             System.out.println("\n=== Daily Revenue ===");
+    // kinukwenta ang kabuuang revenue sa bawat araw at hinahanap ang pinakamataas na daily revenue
     for (int d = 0; d < 7; d++) {
+    // dinadagdag ang kita ng bawat produkto sa kasalukuyang araw
     for (int p = 0; p < 3; p++) {
         dayRevenue[d] += sold[p][d] * price[p];x
     }
@@ -606,6 +665,7 @@ public static void program10(Scanner scanner) {
     }
         System.out.print("Highest revenue day(s) (PHP " + highestDayRev + "): ");
         boolean first = true;
+    // hinahanap at piniprint ang araw o mga araw na may pinakamataas na revenue
     for (int d = 0; d < 7; d++) {
     if (dayRevenue[d] == highestDayRev) {
     if (!first) System.out.print(", ");
